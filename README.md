@@ -3,21 +3,17 @@
 
 
 Implementation and experiment pipeline developed by **Team lyx (Team ID: 315)**
-
 for the **AI City Challenge 2026 Track 6: Cross-City Object Detection**.
 
 
 
 The proposed method combines RF-DETR Large and DEIMv2 Large through a
-
 two-stage fusion framework.
 
 
 
 * **Official General Leaderboard mAP:** 0.4060
-
 * **Final Rank:** 7
-
 * **Models Used:** RF-DETR Large + DEIMv2 Large
 
 
@@ -31,13 +27,11 @@ two-stage fusion framework.
 
 
 Cross-city object detection requires models to generalize across different
-
 cities, cameras, viewpoints, object scales, and environmental conditions.
 
 
 
 To improve detection performance, this project combines multiple object
-
 detectors with different architectures and input resolutions.
 
 
@@ -115,63 +109,34 @@ The second stage:
 ```text
 
 .
-
 ├── fusion/
-
 │   ├── two_model_wbf.py
-
 │   ├── three_model_wbf.py
-
 │   └── small_object_refinement.py
-
 │
-
 ├── inference/
-
 │   ├── inference_rfdetr.py
-
 │   ├── inference_deimv2.py
-
 │   └── evaluate_sample_outputs.py
-
 │
-
 ├── scripts/
-
-│   ├── train_rfdetr.py
-
+│   ├── train.py
 │   ├── train_deimv2.py
-
 │   ├── validate_rfdetr.py
-
 │   └── validate_deimv2.py
-
 │
-
 ├── visualization/
-
 │   └── visualize_images.py
-
 │
-
 ├── src/
-
 │   └── trainer_object_detection/
-
 │
-
 ├── third_party/
-
 │   └── DEIMv2/
-
 │
-
 ├── assets/
-
 ├── results/
-
 ├── pyproject.toml
-
 └── README.md
 
 ```
@@ -187,15 +152,10 @@ The following results were obtained from the official Hafnia General Leaderboard
 
 
 | Stage   | Method                                    |        mAP |      mAP50 |      mAP75 | mAP<sub>s</sub> |
-
 | ------- | ----------------------------------------- | ---------: | ---------: | ---------: | --------------: |
-
 | Single  | DEIMv2 Large e3 r640                      |     0.3654 |     0.4919 |     0.3752 |          0.0112 |
-
 | 2-model | RF-DETR e3 + DEIMv2 r640 WBF              |     0.3776 |     0.5070 |     0.3895 |          0.0365 |
-
 | 3-model | Three-model WBF                           |     0.3896 |     0.5260 |     0.3992 |          0.0388 |
-
 | Final   | Three-model WBF + Small-object Refinement | **0.4060** | **0.5430** | **0.4140** |      **0.0504** |
 
 
@@ -243,11 +203,8 @@ Small-object performance also improves:
 
 
 | Metric | DEIMv2 e3 r640 | Final Method |
-
 | ------ | -------------: | -----------: |
-
 | mAP_s  |         0.0112 |       0.0504 |
-
 | AR@s   |         0.0551 |       0.1335 |
 
 
@@ -321,13 +278,9 @@ Please prepare the Hafnia dataset in the following format:
 ```text
 
 sample_dataset/eccv-cross-city/
-
 ├── data/
-
 ├── annotations.jsonl
-
 ├── annotations.parquet
-
 └── dataset_info.json
 
 ```
@@ -341,13 +294,9 @@ Model checkpoints should be placed in a local folder such as:
 ```text
 
 weights/
-
 ├── rfdetr_large_e3.zip
-
 ├── rfdetr_large_e10.zip
-
 ├── deimv2_large_r640.pth
-
 └── deimv2_large_r800.pth
 
 ```
@@ -364,7 +313,7 @@ Display the available training options:
 
 ```bash
 
-uv run python scripts/train_rfdetr.py --help
+uv run python scripts/train.py --help
 
 uv run python scripts/train_deimv2.py --help
 
@@ -375,17 +324,11 @@ uv run python scripts/train_deimv2.py --help
 The main model configurations used in this project are:
 
 
-
 | Model         | Epoch | Resolution | Notes                              |
-
 | ------------- | ----: | ---------: | ---------------------------------- |
-
 | RF-DETR Large |     3 |        704 | Batch 1, Gradient Accumulation 4   |
-
 | DEIMv2 Large  |     3 |        640 | Main DEIMv2 model                  |
-
 | DEIMv2 Large  |     3 |        800 | Resolution-diverse auxiliary model |
-
 | RF-DETR Large |    10 |          — | Small-object refinement source     |
 
 
