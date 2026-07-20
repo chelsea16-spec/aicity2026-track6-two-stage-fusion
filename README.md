@@ -16,7 +16,7 @@ two-stage fusion framework.
 
 * **Official General Leaderboard mAP:** 0.4060
 
-* **Final Rank:** 9
+* **Final Rank:** 7
 
 * **Models Used:** RF-DETR Large + DEIMv2 Large
 
