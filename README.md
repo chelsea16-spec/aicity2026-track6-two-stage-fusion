@@ -215,7 +215,7 @@ Prediction-space fusion allows detections from complementary model streams
 to recover some of these missed objects.
 
 <p align="center">
-  <img src="assets/detection_recovery.png" width="850" alt="Detection miss recovery">
+  <img src="detection_recovery.png" width="850" alt="Detection miss recovery">
 </p>
 
 <p align="center">
