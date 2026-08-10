@@ -140,14 +140,10 @@ The final framework uses the following main parameters:
 |---|---|---:|
 | `small_area` | Maximum normalized area for SOR candidates | `0.0012` |
 | `conf_test4` | Minimum auxiliary RF-DETR confidence | `0.10` |
-| `match_iou` | Minimum IoU for Stage-2 matching | `<VERIFY_FINAL_VALUE>` |
+| `match_iou` | Minimum IoU for Stage-2 matching | `0.30` |
 | `base_weight` | Stage-1 coordinate weight | `1.00` |
 | `test4_weight` | Auxiliary coordinate scaling factor | `1.50` |
 | Stage-1 WBF IoU | IoU threshold for box clustering | `0.50` |
-
-> **Important:** Replace `<VERIFY_FINAL_VALUE>` with the value used to produce
-> the official 0.4060 submission. The paper reports a Stage-2 matching threshold
-> of 0.30, while an earlier command configuration used 0.50.
 
 ---
 
@@ -381,23 +377,19 @@ The checkpoint names correspond to:
 
 | Checkpoint | Description |
 |---|---|
-| `rfdetr_large_e3.zip` | RF-DETR Large, 3 epochs, resolution 704 |
-| `rfdetr_large_e10.zip` | RF-DETR Large, 10 epochs, resolution 704; Stage-2 auxiliary model |
-| `deimv2_large_r640.pth` | DEIMv2 Large, 3 epochs, resolution 640 |
-| `deimv2_large_r800.pth` | DEIMv2 Large, 3 epochs, resolution 800 |
+| `rfdetr_large_e3.zip` | RF-DETR Large, 3 epochs, resolution 704,lr=0.00005 |
+| `rfdetr_large_e10.zip` | RF-DETR Large, 10 epochs, resolution 704,lr=0.00005; Stage-2 auxiliary model |
+| `deimv2_large_r640.pth` | DEIMv2 Large, 3 epochs, resolution 640,lr=0.00005 |
+| `deimv2_large_r800.pth` | DEIMv2 Large, 3 epochs, resolution 800,lr=0.00005 |
 
 The paths shown above are local-path examples used by the inference commands.
 They may be changed according to the user's local environment.
-
-> The `weights/` directory should not be committed to GitHub.
-> It is recommended to include it in `.gitignore`.
 
 Example:
 
 ```gitignore
 weights/
 ```
-
 ---
 
 ## Training
